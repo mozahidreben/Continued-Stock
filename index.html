@@ -2429,6 +2429,38 @@
         .suggest-name mark { color: #ea580c; }
         .suggest-dot { background: #cbd5e1; }
         .suggest-dot.crit { box-shadow: none; }
+
+        /* fuel type labels (91 / 95 / Diesel): dark and bold */
+        thead th { color: var(--text); font-weight: 800; }
+        @media (max-width: 819px) {
+            td[data-label]::before { color: var(--text) !important; font-size: 14px !important; font-weight: 800 !important; letter-spacing: .02em !important; }
+        }
+
+        /* mobile: region on the same row as the station name (slimmer cards) */
+        @media (max-width: 819px) {
+            tbody tr td.station-cell {
+                display: flex !important;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                padding: 0 0 10px;
+                margin-bottom: 10px;
+            }
+            tbody tr td.station-cell .station-name { flex: 1 1 auto; min-width: 0; font-size: 17px; line-height: 1.25; }
+            tbody tr td.station-cell .station-meta {
+                flex: 0 0 auto;
+                margin: 0;
+                padding: 3px 10px;
+                border-radius: 99px;
+                background: #eef1f5;
+                color: var(--text-soft);
+                font-size: 12px;
+                white-space: nowrap;
+            }
+            tbody tr td.station-cell .station-meta b { font-weight: 700; color: inherit; }
+            tbody tr { padding: 14px 14px 12px; margin-bottom: 12px; }
+            tbody tr.finished td.station-cell .station-meta { background: #fde2e2; color: #b91c1c; }
+        }
     </style>
 </head>
 
