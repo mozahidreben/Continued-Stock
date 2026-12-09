@@ -2290,6 +2290,145 @@
             .field input { font-size: 16px; padding: 11px 12px; }
             .modal-actions .btn { font-size: 14px; padding: 11px; }
         }
+
+        /* ══════════ MOBILE SEARCH: hide regions while searching + station suggestions ══════════ */
+        .search-suggest { display: none; }
+        @media (max-width: 819px) {
+            main.searching .region-bar-row { display: none !important; }
+
+            .search-suggest.show {
+                display: block;
+                margin: -6px 0 14px;
+                background: linear-gradient(180deg, var(--glass-strong), var(--glass));
+                border: 1px solid var(--border-strong);
+                border-radius: 14px;
+                max-height: 46vh;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                overscroll-behavior: contain;
+                box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.7);
+            }
+            .suggest-item {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                width: 100%;
+                padding: 14px 16px;
+                background: none;
+                border: none;
+                border-bottom: 1px solid var(--border);
+                color: inherit;
+                font: inherit;
+                text-align: left;
+                cursor: pointer;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .suggest-item:last-child { border-bottom: none; }
+            .suggest-item:active { background: rgba(255, 178, 56, 0.12); }
+            .suggest-dot {
+                flex: 0 0 auto;
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.25);
+            }
+            .suggest-dot.crit { background: #ff4d4d; box-shadow: 0 0 8px rgba(255, 77, 77, 0.7); }
+            .suggest-text { flex: 1; min-width: 0; }
+            .suggest-name {
+                display: block;
+                font-size: 17px;
+                font-weight: 600;
+                color: var(--text);
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .suggest-name mark { background: none; color: #ffb238; font-weight: 800; }
+            .suggest-region { display: block; font-size: 13px; color: var(--text-faint); margin-top: 2px; }
+            .suggest-empty { padding: 18px 16px; font-size: 15px; color: var(--text-faint); }
+        }
+
+        /* ══════════════════ LIGHT THEME: white background, dark text ══════════════════ */
+        :root {
+            --bg-0: #f3f5f8;
+            --bg-1: #ffffff;
+            --panel: #ffffff;
+            --glass: #ffffff;
+            --glass-strong: #ffffff;
+            --border: rgba(15, 23, 42, 0.10);
+            --border-strong: rgba(15, 23, 42, 0.22);
+            --text: #0f172a;
+            --text-soft: #334155;
+            --text-faint: #64748b;
+            --low: #d97706;
+            --critical: #dc2626;
+            --ok: #16a34a;
+            --glow: rgba(255, 91, 56, 0.28);
+            --glow-soft: rgba(255, 91, 56, 0.16);
+        }
+        body { background: var(--bg-0); color: var(--text); }
+        .aurora, .hud-grid, .scan-sweep, .grain { display: none !important; }
+
+        header {
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06), 0 6px 20px -12px rgba(15, 23, 42, 0.18);
+        }
+        .brand-text p { color: var(--text-faint); }
+        .btn-ghost { background: #fff; color: var(--text-soft); }
+        .btn-solid { color: #fff; background: linear-gradient(135deg, #ff7a2f, #ef4423); animation: none; box-shadow: 0 6px 16px -6px rgba(239, 68, 35, 0.55); }
+        .search-wrap input, #search-input { background: #fff; color: var(--text); border-color: var(--border-strong); }
+
+        .glass-card, .live-clock, .mobile-search-bar, .search-suggest.show {
+            background: #fff !important;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 24px -16px rgba(15, 23, 42, 0.25);
+            backdrop-filter: none;
+        }
+        .mobile-search-bar { border-color: var(--border-strong); }
+        .mobile-search-bar:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--glow-soft); }
+        .mobile-search-bar input { color: var(--text); }
+        .mobile-search-bar input::placeholder { color: #94a3b8; }
+        .mobile-search-clear { background: #eef1f5; color: var(--text-soft); }
+
+        .region-pill { background: #fff; color: var(--text-soft); border-color: var(--border-strong); }
+        .region-pill:hover { color: var(--text); }
+        .region-pill.active { color: #fff; background: linear-gradient(135deg, #ff7a2f, #ef4423); animation: none; filter: none; box-shadow: 0 6px 16px -6px rgba(239, 68, 35, 0.55); }
+        .clock-time .colon, .clock-time .ampm { color: #ea580c; }
+        .clock-date { color: var(--text-faint); }
+
+        thead th { color: var(--text-faint); }
+        tbody tr { border-bottom-color: var(--border); }
+        tbody tr:hover { background: #f8fafc; }
+        tbody tr.finished { background: #fff3f3; }
+        tbody tr.finished:hover { background: #ffecec; }
+        .station-name { color: var(--text); }
+        .station-meta { color: var(--text-faint); }
+        .stock-value { color: var(--text); }
+        .stock-value.low { color: var(--low); }
+        .stock-value.neg { color: #fff; background: var(--critical); box-shadow: none; }
+        .stock-sup { color: var(--text-faint); }
+        .stock-sup .min { color: #94a3b8; }
+        .fill-track { background: #e8ecf1; }
+        .fill-bar { background: linear-gradient(90deg, #22c55e, #16a34a); }
+        .fill-bar.low { background: linear-gradient(90deg, #fbbf24, #f59e0b); box-shadow: none; }
+        .fill-bar.neg { background: var(--critical); box-shadow: none; }
+        .status-row .dot { box-shadow: none; }
+        .status-row.crit { color: var(--critical); }
+        .status-row.crit .dot { box-shadow: none; }
+        .status-row.normal { color: #15803d; }
+        .status-row.empty { color: #94a3b8; }
+
+        .error-inner { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+        .error-inner button { color: #b91c1c; }
+
+        .modal-overlay { background: rgba(15, 23, 42, 0.45); }
+        .modal { background: #fff; box-shadow: 0 30px 80px -20px rgba(15, 23, 42, 0.45); }
+        .field input { background: #f8fafc; color: var(--text); }
+        .field label { color: var(--text-soft); }
+
+        .suggest-item:active { background: #fff4e8; }
+        .suggest-name mark { color: #ea580c; }
+        .suggest-dot { background: #cbd5e1; }
+        .suggest-dot.crit { box-shadow: none; }
     </style>
 </head>
 
@@ -2355,6 +2494,8 @@
             </button>
         </div>
 
+        <div class="search-suggest" id="search-suggest" role="listbox" aria-label="Station suggestions"></div>
+
         <div class="region-bar-row">
             <div class="region-bar" id="region-bar">
                 <span class="region-label" id="region-count-label">Loading regions…</span>
@@ -2371,18 +2512,13 @@
             </div>
         </div>
 
-        <!-- Region summary (visible when a region is selected) -->
-        <div class="region-summary" id="region-summary">
-            <!-- filled by JS -->
-        </div>
-
         <div class="glass-card" id="station-list">
             <table>
                 <thead>
                     <tr>
                         <th>Station</th>
-                        <th class="num">91 octane</th>
-                        <th class="num">95 octane</th>
+                        <th class="num">91</th>
+                        <th class="num">95</th>
                         <th class="num">Diesel</th>
                         <th class="center">Status</th>
                     </tr>
@@ -2419,8 +2555,8 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
         </div>
-        <div class="field"><label>91 octane minimum (L)</label><input type="number" id="global-91"></div>
-        <div class="field"><label>95 octane minimum (L)</label><input type="number" id="global-95"></div>
+        <div class="field"><label>91 minimum (L)</label><input type="number" id="global-91"></div>
+        <div class="field"><label>95 minimum (L)</label><input type="number" id="global-95"></div>
         <div class="field"><label>Diesel minimum (L)</label><input type="number" id="global-d"></div>
         <div class="modal-actions">
             <button class="btn btn-solid" onclick="saveGlobalThresholds()">Save</button>
@@ -2444,8 +2580,8 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
         </div>
-        <div class="field"><label>91 octane minimum (L)</label><input type="number" id="station-91"></div>
-        <div class="field"><label>95 octane minimum (L)</label><input type="number" id="station-95"></div>
+        <div class="field"><label>91 minimum (L)</label><input type="number" id="station-91"></div>
+        <div class="field"><label>95 minimum (L)</label><input type="number" id="station-95"></div>
         <div class="field"><label>Diesel minimum (L)</label><input type="number" id="station-d"></div>
         <div class="modal-actions">
             <button class="btn btn-solid" onclick="saveStationThreshold()">Apply</button>
@@ -2839,41 +2975,6 @@
         currentSelectedRegion = key;
         renderRegionCards();
         applyFilters();
-        // Show/hide region summary
-        const summary = document.getElementById('region-summary');
-        if (key !== 'ALL') {
-            const regionData = globalData.filter(item => item.region === key);
-            if (regionData.length > 0) {
-                let total91 = 0,
-                    total95 = 0,
-                    totalD = 0,
-                    finished = 0,
-                    negative = 0;
-                regionData.forEach(d => {
-                    total91 += d.stock91;
-                    total95 += d.stock95;
-                    totalD += d.stockD;
-                    if ((d.status || '').toLowerCase().includes('finished')) finished++;
-                    if (d.stock91 < 0 || d.stock95 < 0 || d.stockD < 0) negative++;
-                });
-                const totalVol = total91 + total95 + totalD;
-                summary.innerHTML = `
-                    <span class="summary-item"><span class="label">Region</span><span class="value">${escapeHtml(key)}</span></span>
-                    <span class="summary-item"><span class="label">Stations</span><span class="value mono">${regionData.length}</span></span>
-                    <span class="summary-item"><span class="label">Total Vol.</span><span class="value mono">${Math.round(totalVol).toLocaleString()} L</span></span>
-                    <span class="summary-item"><span class="label">91</span><span class="value mono">${Math.round(total91).toLocaleString()} L</span></span>
-                    <span class="summary-item"><span class="label">95</span><span class="value mono">${Math.round(total95).toLocaleString()} L</span></span>
-                    <span class="summary-item"><span class="label">Diesel</span><span class="value mono">${Math.round(totalD).toLocaleString()} L</span></span>
-                    <span class="summary-item"><span class="label">Finished</span><span class="value mono critical">${finished}</span></span>
-                    <span class="summary-item"><span class="label">Negative</span><span class="value mono critical">${negative}</span></span>
-                `;
-                summary.classList.add('show');
-            } else {
-                summary.classList.remove('show');
-            }
-        } else {
-            summary.classList.remove('show');
-        }
     }
 
     function handleSearchInput(value) {
@@ -2886,10 +2987,93 @@
         applyFilters();
         // Toggle WhatsApp button based on search results
         updateWhatsAppButton();
+        updateSearchUI();
+    }
+
+
+    // ───────── Mobile search: hide regions while searching + live station suggestions ─────────
+    let _suggestNames = [];
+
+    function highlightMatch(text, query) {
+        const idx = text.toLowerCase().indexOf(query.toLowerCase());
+        if (idx < 0 || !query) return escapeHtml(text);
+        return escapeHtml(text.slice(0, idx)) + '<mark>' + escapeHtml(text.slice(idx, idx + query.length)) + '</mark>' +
+            escapeHtml(text.slice(idx + query.length));
+    }
+
+    function renderSuggestions(query, show) {
+        const box = document.getElementById('search-suggest');
+        if (!box) return;
+        if (!show || !query) {
+            box.classList.remove('show');
+            box.innerHTML = '';
+            _suggestNames = [];
+            return;
+        }
+        const q = query.toLowerCase();
+        const matches = globalData
+            .filter(it => it.stationName.toLowerCase().includes(q) || it.region.toLowerCase().includes(q))
+            .sort((a, b) => {
+                const as = a.stationName.toLowerCase().startsWith(q) ? 0 : 1;
+                const bs = b.stationName.toLowerCase().startsWith(q) ? 0 : 1;
+                return as - bs;
+            })
+            .slice(0, 12);
+
+        _suggestNames = matches.map(m => m.stationName);
+        if (matches.length === 0) {
+            box.innerHTML = '<div class="suggest-empty">No station found</div>';
+        } else {
+            box.innerHTML = matches.map((m, i) => {
+                const crit = (m.status || '').toLowerCase().includes('finished') || m.stock91 < 0 || m.stock95 < 0 || m.stockD < 0;
+                return `<button type="button" class="suggest-item" role="option" data-idx="${i}">
+                    <span class="suggest-dot ${crit ? 'crit' : ''}"></span>
+                    <span class="suggest-text">
+                        <span class="suggest-name">${highlightMatch(m.stationName, query)}</span>
+                        <span class="suggest-region">${escapeHtml(m.region)}</span>
+                    </span>
+                </button>`;
+            }).join('');
+        }
+        box.classList.add('show');
+    }
+
+    function updateSearchUI() {
+        const input = document.getElementById('mobile-search-input');
+        const main = document.getElementById('main-content');
+        if (!input || !main) return;
+        const val = input.value.trim();
+        const focused = document.activeElement === input;
+        main.classList.toggle('searching', focused || val.length > 0);
+        renderSuggestions(val, focused);
+    }
+
+    function initMobileSearchSuggest() {
+        const input = document.getElementById('mobile-search-input');
+        const box = document.getElementById('search-suggest');
+        if (!input || !box) return;
+        input.addEventListener('focus', updateSearchUI);
+        input.addEventListener('input', updateSearchUI);
+        input.addEventListener('blur', updateSearchUI);
+        // keep the keyboard open while tapping / scrolling suggestions
+        const keepFocus = e => { if (e.target.closest('.suggest-item')) e.preventDefault(); };
+        box.addEventListener('mousedown', keepFocus);
+        box.addEventListener('pointerdown', keepFocus);
+        box.addEventListener('click', e => {
+            const item = e.target.closest('.suggest-item');
+            if (!item) return;
+            const name = _suggestNames[+item.dataset.idx];
+            if (name === undefined) return;
+            input.value = name;
+            handleSearchInput(name);
+            input.blur();
+            updateSearchUI();
+        });
     }
 
     // Debounced version for mobile input
-    const debouncedSearch = debounce(handleSearchInput, 200);
+    // always read the latest input value (a stale debounced value must never overwrite a tapped suggestion)
+    const debouncedSearch = debounce(() => handleSearchInput(document.getElementById('mobile-search-input').value), 200);
 
     function updateWhatsAppButton() {
         const searchValue = document.getElementById('mobile-search-input').value.toLowerCase().trim();
@@ -2975,8 +3159,8 @@
                         ${thresh.isCustom ? 'Custom limit' : 'Set limit'}
                     </button>
                 </td>
-                ${stockCell(item.stock91, item.supply91, thresh.stock91, '91 Octane')}
-                ${stockCell(item.stock95, item.supply95, thresh.stock95, '95 Octane')}
+                ${stockCell(item.stock91, item.supply91, thresh.stock91, '91')}
+                ${stockCell(item.stock95, item.supply95, thresh.stock95, '95')}
                 ${stockCell(item.stockD, item.supplyD, thresh.stockD, 'Diesel')}
                 <td class="center" data-label="Status"><div class="td-value">${statusCell(item.status)}</div></td>
             `;
@@ -3074,6 +3258,8 @@
                 handleSearchInput(this.value); // desktop uses direct (no debounce needed)
             });
         }
+
+        initMobileSearchSuggest();
 
         loadCachedRowsAndRender();
         attemptInitialSync();
