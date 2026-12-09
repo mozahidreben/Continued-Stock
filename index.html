@@ -2221,6 +2221,75 @@
                 max-width: 1720px;
             }
         }
+
+        /* ══════════ MOBILE: LARGER TEXT & NUMBERS (overrides all earlier mobile rules) ══════════ */
+        @media (max-width: 819px) {
+            .header-inner { height: 66px; padding: 0 12px; }
+            .mark { width: 60px; height: 38px; }
+            .brand { gap: 8px; min-width: 0; }
+            .brand-text h1 { font-size: 16px; white-space: nowrap; }
+            .brand-text p { font-size: 11px; }
+            .status-pill { font-size: 12px; }
+            .btn { font-size: 13px; padding: 8px 12px; gap: 5px; }
+            .btn svg { width: 14px; height: 14px; }
+
+            main { padding: 16px 12px 40px; }
+
+            .mobile-search-bar { padding: 13px 14px; }
+            .mobile-search-bar input { font-size: 16px; }
+            .mobile-search-bar svg { width: 20px; height: 20px; }
+
+
+            .region-summary { font-size: 14px; padding: 12px 14px; gap: 12px; }
+            .region-summary .summary-item .value { font-size: 17px; }
+
+
+            tbody tr { padding: 16px 14px; margin-bottom: 14px; }
+            .station-name { font-size: 18px; line-height: 1.25; }
+            .station-meta { font-size: 13px; margin-top: 3px; }
+
+            tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 8px; }
+            tbody tr td.station-cell,
+            tbody tr td.center { grid-column: 1 / -1; }
+            td[data-label] { display: block; width: auto; max-width: none; min-width: 0; padding: 0; }
+            td[data-label]::before { margin-bottom: 4px; letter-spacing: .05em; }
+            .fill-track { height: 5px; margin-top: 7px; }
+
+
+            /* ── region filter + clock: tidy 3-column grid, clock on its own full-width row ── */
+            .region-bar-row { flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 14px; }
+            .region-bar { display: block; width: 100%; flex: none; }
+            .region-label { display: block; font-size: 14px; margin: 0 0 10px; }
+            #region-cards-container { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px !important; width: 100%; }
+            .region-pill { width: 100%; justify-content: center; font-size: 16px; padding: 11px 6px; gap: 6px; }
+            .region-pill .count { font-size: 14px; }
+            .live-clock { width: 100%; justify-content: center; padding: 10px 14px; gap: 12px; }
+            .live-clock .pulse-bars { height: 14px; }
+            .clock-body { align-items: center; }
+            .clock-time { font-size: 24px; }
+            .clock-time .ampm { font-size: 14px; }
+            .clock-date { display: block; font-size: 12px; margin-top: 2px; }
+
+            /* ── station card stock numbers + supply dates ── */
+            .stock-value { font-size: 20px; font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; }
+            .stock-value.neg { font-size: 18px; padding: 2px 8px; }
+            .stock-sup { font-size: 14px; margin-top: 4px; white-space: nowrap; }
+            td[data-label]::before { font-size: 12px; }
+            td.center { padding-top: 12px; margin-top: 10px; }
+            td.center::before { font-size: 11px; margin-bottom: 5px; }
+            .status-row { font-size: 14px; gap: 7px; }
+            .status-row .dot { width: 8px; height: 8px; }
+
+            .empty-state { font-size: 15px; }
+            .error-inner { font-size: 13.5px; }
+
+            .modal { padding: 22px; }
+            .modal h3 { font-size: 17px; }
+            .modal p { font-size: 13.5px; }
+            .field label { font-size: 12px; }
+            .field input { font-size: 16px; padding: 11px 12px; }
+            .modal-actions .btn { font-size: 14px; padding: 11px; }
+        }
     </style>
 </head>
 
@@ -2284,55 +2353,6 @@
             <button class="mobile-search-clear" id="mobile-search-clear" onclick="handleSearchInput('')" aria-label="Clear search">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
-        </div>
-
-        <div class="hero">
-            <!-- Network health ring -->
-            <div class="glass-card hero-panel">
-                <p class="hero-panel-title">Network health</p>
-                <div class="ring-wrap">
-                    <div class="ring" id="health-ring">
-                        <div class="ring-center">
-                            <div class="num mono" id="ring-total">—</div>
-                            <div class="lbl">Stations</div>
-                        </div>
-                    </div>
-                    <div class="ring-legend">
-                        <div class="legend-row"><span class="legend-dot crit"></span><span class="legend-text">Critical</span><span class="legend-num mono" id="ring-critical">—</span></div>
-                        <div class="legend-row"><span class="legend-dot low"></span><span class="legend-text">Low stock</span><span class="legend-num mono" id="ring-low">—</span></div>
-                        <div class="legend-row"><span class="legend-dot ok"></span><span class="legend-text">Normal</span><span class="legend-num mono" id="ring-normal">—</span></div>
-                        <div class="legend-row finished-row"><span class="legend-dot crit blink"></span><span class="legend-text">Finished</span><span class="legend-num mono" id="ring-finished">—</span></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Volume totals -->
-            <div class="glass-card">
-                <div class="vol-grid">
-                    <div class="vol-cell">
-                        <div class="vol-top"><span class="vol-label">91 Octane</span><span class="vol-share mono" id="share-91">—</span></div>
-                        <div class="vol-value g91 mono"><span id="kpi-vol-91">—</span> <span class="unit">L</span></div>
-                        <div class="vol-track"><div class="vol-bar g91" id="bar-91" style="width:0%"></div></div>
-                    </div>
-                    <div class="vol-cell">
-                        <div class="vol-top"><span class="vol-label">95 Octane</span><span class="vol-share mono" id="share-95">—</span></div>
-                        <div class="vol-value g95 mono"><span id="kpi-vol-95">—</span> <span class="unit">L</span></div>
-                        <div class="vol-track"><div class="vol-bar g95" id="bar-95" style="width:0%"></div></div>
-                    </div>
-                    <div class="vol-cell">
-                        <div class="vol-top"><span class="vol-label">Diesel</span><span class="vol-share mono" id="share-d">—</span></div>
-                        <div class="vol-value gd mono"><span id="kpi-vol-d">—</span> <span class="unit">L</span></div>
-                        <div class="vol-track"><div class="vol-bar gd" id="bar-d" style="width:0%"></div></div>
-                    </div>
-                </div>
-                <div class="hero-divider"></div>
-                <div class="mini-row">
-                    <div class="mini-stat finished-stat"><div class="mini-label">Finished</div><div class="mini-value mono blink-text" id="kpi-finished">—</div></div>
-                    <div class="mini-stat"><div class="mini-label">Negative</div><div class="mini-value mono" id="kpi-negative">—</div></div>
-                    <div class="mini-stat"><div class="mini-label">Below min</div><div class="mini-value mono" id="kpi-low-threshold">—</div></div>
-                    <div class="mini-stat"><div class="mini-label">Total volume</div><div class="mini-value mono"><span id="kpi-vol-total">—</span> L</div></div>
-                </div>
-            </div>
         </div>
 
         <div class="region-bar-row">
@@ -2918,68 +2938,7 @@
     }
 
     function updateKPIs(data) {
-        let finishedCount = 0,
-            negativeCount = 0,
-            lowThresholdCount = 0;
-        let total91 = 0,
-            total95 = 0,
-            totalD = 0;
-
-        data.forEach(item => {
-            if ((item.status || '').toLowerCase().includes('finished')) finishedCount++;
-
-            const s91 = item.stock91;
-            const s95 = item.stock95;
-            const sD = item.stockD;
-
-            total91 += s91;
-            total95 += s95;
-            totalD += sD;
-            if (s91 < 0 || s95 < 0 || sD < 0) negativeCount++;
-
-            const thresh = getStationThreshold(item.stationName);
-            if ((s91 > 0 && s91 <= thresh.stock91) || (s95 > 0 && s95 <= thresh.stock95) || (sD > 0 && sD <= thresh
-                    .stockD)) {
-                lowThresholdCount++;
-            }
-        });
-
-        animateNumber('kpi-finished', finishedCount);
-        animateNumber('kpi-negative', negativeCount);
-        animateNumber('kpi-low-threshold', lowThresholdCount);
-        animateNumber('kpi-vol-91', Math.round(total91));
-        animateNumber('kpi-vol-95', Math.round(total95));
-        animateNumber('kpi-vol-d', Math.round(totalD));
-
-        const totalVol = total91 + total95 + totalD;
-        animateNumber('kpi-vol-total', Math.round(totalVol));
-
-        const p91 = totalVol > 0 ? (total91 / totalVol) * 100 : 0;
-        const p95 = totalVol > 0 ? (total95 / totalVol) * 100 : 0;
-        const pd = totalVol > 0 ? (totalD / totalVol) * 100 : 0;
-        document.getElementById('bar-91').style.width = `${p91}%`;
-        document.getElementById('bar-95').style.width = `${p95}%`;
-        document.getElementById('bar-d').style.width = `${pd}%`;
-        document.getElementById('share-91').innerText = `${p91.toFixed(0)}%`;
-        document.getElementById('share-95').innerText = `${p95.toFixed(0)}%`;
-        document.getElementById('share-d').innerText = `${pd.toFixed(0)}%`;
-
-        const total = data.length;
-        const critical = Math.min(total, finishedCount + negativeCount);
-        const low = Math.min(total - critical, lowThresholdCount);
-        const normal = Math.max(0, total - critical - low);
-
-        animateNumber('ring-total', total);
-        animateNumber('ring-critical', critical);
-        animateNumber('ring-low', low);
-        animateNumber('ring-normal', normal);
-        animateNumber('ring-finished', finishedCount);
-
-        const critPct = total > 0 ? (critical / total) * 100 : 0;
-        const lowPct = total > 0 ? (low / total) * 100 : 0;
-        const ring = document.getElementById('health-ring');
-        ring.style.background =
-            `conic-gradient(#ff4d4d 0% ${critPct}%, #ffb238 ${critPct}% ${critPct + lowPct}%, rgba(255,255,255,0.14) ${critPct + lowPct}% 100%)`;
+        // Network health + volume cards were removed from the page.
     }
 
     function renderTable(data) {
